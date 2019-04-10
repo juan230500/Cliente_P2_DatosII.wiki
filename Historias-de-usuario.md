@@ -1,0 +1,22 @@
+Yo como usuario Quiero un juego de escritorio, ambientado en la antigua Roma para que pueda disfrutar de una mejor experiencia de jugabilidad
+Yo como usuario Quiero que el juego sea una aplicación cliente-servidor para que pueda conectarme al juego desde cualquier dispositivo a un único servidor.
+Yo como usuario Quiero que el servidor maneje toda la lógica del sistema de juego para que el cliente solo se encargue de mostrar los resultados.
+Yo como usuario Quiero tener gladiadores para que sean los protagonistas del juego
+Yo como usuario  Quiero que los gladiadores tengan atributos para que existan parámetros que permitan evaluar cuál es el mejor.
+Yo como usuario Quiero que el juego posea y gestione dos poblaciones de gladiadores para que puedan competir entre ellas y mostrar cual es mejor
+Yo como usuario Quiero que al inicio del juego, se generen dos poblaciones iniciales de gladiadores (primera generación) para que a partir de ellas puedan ir mejorándose.
+Yo como usuario Quiero que con cada iteración del juego, se escoja al gladiador con mejores características de cada población para que compita en atravezar la zona de intimidación.
+Yo como usuario Quiero que el juego posea un Zona de Intimadación formado por un tablero 10x10 para que sea un laberinto de obstáculos que impida a los gladiadores llegar al Coliseo
+Yo como usuario Quiero que la zona de intimidación genere de manera aleatoria obstáculos para que al gladiador se le dificulte salir del laberinto de obstáculos y se le reduzca la resistencia
+Yo como usuario Quiero que existan tres tipos distintos de obstáculos para que que cada "tipo"  tenga distintos niveles de daño, y alcance
+Yo como usuario Quiero que cada iteración el juego coloque 3 obstáculos nuevos  para que para obligar al gladiador a recalcular su ruta
+Yo como desarrollador Quiero que una población calcule su ruta para salir de la zona de intimidación mediante A* y la otra mediante Backtraking para que comparar ambos algoritmos de búsqueda
+Yo como desarrollador Quiero que la zona tenga una única entrada y una única salida para que para que los algoritmos de pathfinding funciones de una mejor manera
+Yo como desarrollador Quiero que la zona no pueda poner más obstáculos sino existen al menos una ruta para llegar a la salida para que el gladiador no se quede atrapado en el laberinto
+Yo como desarrollador Quiero que después de tres iteraciones, los obstáculos se muevan con cada movimiento del gladiador para que sea más desafiante para el gladiador
+Yo como usuario Quiero que de cada generación se seleccione al gladiador con mejores características para que sea el representante de su grupo
+Yo como usuario Quiero que se aplique un algoritmo genético a ambas poblaciones para que haya una evolución a lo largo del tiempo
+Yo como usuario Quiero que cada algoritmo genético se explique en la documentación para que quede claro su funcionamiento
+Yo como usuario Quiero que el gladiador tenga ciertos atributos (especificación) con la resistencia como función del resto de atributos para que todos los atributos influyan en la supervivencia
+Yo como usuario Quiero que se muestren estadístisticas de ambos gladiadores (atributos, tiempo de recorrido, gráfico de avance de algoritmo genético) para que estar al tanto de esta información
+Yo como usuario Quiero que el juego termine cuando un gladiador cruce la zona de intimidación para que haya una condición de final
