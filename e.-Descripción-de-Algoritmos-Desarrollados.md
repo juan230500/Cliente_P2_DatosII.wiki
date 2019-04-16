@@ -1,0 +1,7 @@
+***
+## Backtracking
+***
+## A*
+***
+## Algoritmo Genético
+***
