@@ -1,5 +1,8 @@
-***
+<p align="center">
+<img src="https://www.gladiator.co.uk/images/gla-logo-footer.svg" width="500"/>
+</p>
 
+***
 ### Equipo:
 * **Erick Barrantes** - *Desarrollador* - [ErickCR12](https://github.com/ErickCR12)
 * **Esteban Alvarado** - *Desarrollador* - [estalvgs1999](https://github.com/estalvgs1999)
