@@ -3,3 +3,6 @@
 </p>
 
 ***
+### Diagrama de Clases - UML
+
+Para ver la imagen en tamaño completo click [aquí](www.google.com).
