@@ -4,5 +4,5 @@
 
 ***
 ### Diagrama de Clases - UML
-
-Para ver la imagen en tamaño completo click [aquí](www.google.com).
+![Diagrama_clases_server_UML](https://github.com/juan230500/Cliente_P2_DatosII/blob/master/WhatsApp%20Image%202019-05-08%20at%2012.33.15%20AM.jpeg?raw=true)
+Para ver la imagen en tamaño completo click [aquí](https://github.com/juan230500/Cliente_P2_DatosII/blob/master/WhatsApp%20Image%202019-05-08%20at%2012.33.15%20AM.jpeg?raw=true).
