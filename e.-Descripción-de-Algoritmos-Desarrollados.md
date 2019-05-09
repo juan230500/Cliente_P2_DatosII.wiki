@@ -119,21 +119,63 @@ Como primer paso del algoritmo, se instancian dos Poblaciones P1 y P2.
    Poblacion *P2 = new Poblacion(tamaño_pob);
 ``` 
 
-* **Cruce:** Para realizar el cruce se desarrolló la función ``gen_Engine::Crossover(Poblacion *P, Lista<Gladiador*> next_Gen)`` , esta primero toma los mejores cuatro Gladiadores para cruzarlos entre sí, de manera que se crucen todos sin repetición.<br>
+* **Cruce:** Para realizar el cruce se desarrolló la función ``gen_Engine::Crossover(Poblacion *P, Lista<Gladiador*> next_Gen)`` , esta primero toma los mejores cuatro Gladiadores para cruzarlos entre sí, de manera que se crucen todos sin repetición.
 ```C++ 
    Gladiador* operator+(const Gladiador &P);
 ```
-Para realizar la _manipulación de los genes_ se sobrecargó el operador + del objeto Gladiador. Este retornará un nuevo Gladiador con la mezcla de la información de ambos Padres
+Para realizar la _manipulación de los genes_ se sobrecargó el operador + del objeto Gladiador. Este retornará un nuevo Gladiador con la mezcla de la información de ambos Padres, cada Gladiador posee distintos atributos como edad, inteligencia emocional, condición física, fuerza de tronco que son tomados y pasados a binario, se realiza el cruce de bits con un **punto de cruce** y se compone un nuevo valor. 
 <p align="center">
 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-5jRp_yTnfOBbgf7MHMlqASBEyFPcKlm62OTOoPLq8lQaPHHxeg" width="300"/>
 </p>
 
-* **Mutación:**
+```C++ 
+int manipular_ADN(int p1_ADN,int p2_ADN){
+
+    // #1. Pasar los enteros a binario, para tratarlos como material genético básico.
+    string p1_BIN = bitset<8>(p1_ADN).to_string();
+    string p2_BIN = bitset<8>(p2_ADN).to_string();
+
+    // #2. Tomar el punto de cruce como el 4 (3).
+    p1_BIN = p1_BIN.substr(0,4);
+    p2_BIN = p2_BIN.substr(4,4);
+
+    // #3. Cruzar los genes de los padres.
+    string h_BIN = p1_BIN+p2_BIN;
+    int h_ADN = boost::numeric_cast<int>(bitset<8>(h_BIN).to_ulong());
+
+    return h_ADN;
+}
+```
+
+* **Mutación:** El método ``gen_Engine::Mutation(Lista<Gladiador*> next_Gen)`` se encarga de la mutación, que ocurre con una probabilidad relativamente baja. Sí el individuo será mutado, se escoge aleatoria mente un atributo para mutar y dentro de este, se selecciona un gen random para mutar (cambiar su valor, 1 -> 0 o 0 -> 1) 
 <p align="center">
 <img src="https://www.codingame.com/servlet/fileservlet?id=13465947842160" height="100" width="150"/>
 </p>
 
-* **Inserción:** 
+```C++ 
+int mutate(int value, int gen){
+    string val_BIN = bitset<8>(value).to_string();
+    string gen_val = val_BIN.substr(gen,1);
+    val_BIN = (gen_val.compare("0") == 0) ? val_BIN.replace(gen,1,"1"):val_BIN.replace(gen,1,"0");
+    value = boost::numeric_cast<int>(bitset<8>(val_BIN).to_ulong());
+    return value;
+}
+```
+Como parte de la mutación, se encuentra la **inversión** que consiste en tomar dos o más genes y aplicarles su **Complemento binario**
+
+* **Inserción:** Cuando ya se tiene la nueva generación, se procede a insertarlos en las últimas posiciones del array de manera que los _menos aptos sean eliminados_. Luego se **ordena** de nuevo la población para que esté lista para una nueva aplicación del algoritmo genético.
+
+```C++
+void Gen_Engine::seleccion_Natural(Poblacion *_Poblacion, Lista<Gladiador*> *Next_Gen){
+
+    int largo_poblacion = _Poblacion->get_PobSize(); // Este valor debe ser dinámico
+    int largo_nextG = Next_Gen->size();
+
+    for(int i = largo_poblacion-1;i >= largo_poblacion-largo_nextG;i--){
+        _Poblacion->get_poblacion()[i] = Next_Gen->pop_back();
+    }
+}
+```
 
 ### ¿Cuándo se detiene el Algoritmo?
 El algoritmo genético implementado se detendrá cuando un Gladiador logre salir de la Zona de Intimidación
