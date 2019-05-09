@@ -25,7 +25,8 @@
 | 16 | Yo como desarrollador quiero que después de tres iteraciones, los obstáculos se muevan con cada movimiento del gladiador para que sea más desafiante para el gladiador|
 | 17 | Yo como usuario quiero que de cada generación se seleccione al gladiador con mejores características para que sea el representante de su grupo|
 
-Click para ver la asignación de tareas por [historias de usuario](https://docs.google.com/spreadsheets/d/1ic4e1vAb_ppqpmtETfKxRC9w7qk9sitRe7UI-GJAv_E/edit?usp=sharing){:target="_blank"} 
+Click para ver la asignación de tareas por 
+<a href="https://docs.google.com/spreadsheets/d/1ic4e1vAb_ppqpmtETfKxRC9w7qk9sitRe7UI-GJAv_E/edit?usp=sharing" target="_blank">historias de usuario.</a> 
   
 ***
 
