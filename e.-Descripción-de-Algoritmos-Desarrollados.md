@@ -74,8 +74,8 @@ struct Celda{
 };
 ```
 
-El algoritmo inicia tomando la primer celda y añadiéndola a la lista abierta. Luego entra en un loop que permanecerá activo mientras la lista abierta posea elementos, en otras palabras, _acabará cuándo esté vacía_ .
-Se procede a **sacar** la celda con menor valor de F de la lista abierta y se añade a la lista cerrada, ahora evalúa todas las posibilidades que provee una celda:
+El algoritmo inicia tomando la primer celda y añadiéndola a la lista abierta. Luego entra en un _loop_ que permanecerá activo mientras la lista abierta posea elementos, en otras palabras, _acabará cuándo esté vacía_ .
+Se procede a _**sacar**_ la celda con menor valor de **F** de la lista abierta y se añade a la lista cerrada, ahora evalúa todas las posibilidades que provee una celda:
 
             N.W   N   N.E
               \   |   /
@@ -95,7 +95,9 @@ Se procede a **sacar** la celda con menor valor de F de la lista abierta y se a�
         S.E--> South-East  (i+1, j+1)
         S.W--> South-West  (i+1, j-1)
 
-Para cada posibilidad se calcula el **F = G + H** , se analiza si debe cambiar de padre y se inserta en la lista abierta.
+Primero se revisa si la celda actual es el destino (la salida) si no lo es, para cada **celda adyacente** a la celda _actual_ se verifica si es una **posición válida** (_Es decir que no sea un obstáculo_) y calcula su **G** (Su valor es acumulativo), su **H** con la fórmula _Mahattan_ ``H = abs(xf - xa) + abs(yf - ya)`` y el valor **F = G + H**. Seguido se analiza si debe cambiar de padre, esto se realiza solo si existe alguno que le haga tener un valor de **G** más pequeño, luego se insertan en la lista abierta.
+Este proceso se repetirá, sacando siempre de la lista la celda con el **menor valor de F**. Cuando la lista abierta quedé vacía, el algoritmo ha terminado y se procede a _trazar el camino_. El método **trace_path** se encarga de esto, toma la matriz de celdas, comenzando por el final y va añadiendo la celda a una lista con comportamiento de **Stack** y el siguiente en insertar será su padre. De esta forma se consigue la ruta para llegar de una celda al salida del tablero.
+Al final se toman los datos contenidos en el "Stack" para **generar un string** con las posiciones de la ruta que se debe seguir.
 
 
 ***
