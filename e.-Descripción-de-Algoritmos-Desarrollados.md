@@ -64,7 +64,7 @@ if(is_safe_Bt(maze,x,y)){
 El proceso se repite hasta que **encuentre una ruta** o hasta que indique que _no hay una solución_ al laberinto.
 
 ***
-## A*
+## Pathfinding - A*
 Este algoritmo _Pathfinding_ busca encontrar una de las rutas más cortas entre dos puntos, está basado en Dijkstra y es utilizado para la resolución de laberintos. Se caracteriza por ser preciso y rápido. A* se implementa sobre una matriz de _celdas_ , **struct** que posee una posición (x,y),padre (x',y'), F, G y H. 
 
 ```C++
@@ -101,5 +101,39 @@ Al final se toman los datos contenidos en el "Stack" para **generar un string** 
 
 
 ***
+> "Cada generación de Gladiadores selecciona los individuos con las mejores características. Se debe
+implementar un algoritmo genético sobre las dos poblaciones. La forma de calcular el mejor gladiador queda a
+criterio de cada grupo."
+**Especificación Proyecto 2 - Gladiators GBP (CE 2103)**
+
+Para completar este requerimiento, se investigó sobre los _Algoritmos genéticos_ para implementar una solución que aplicara los principales conceptos adaptados a las condiciones del proyecto.
+
 ## Algoritmo Genético
-***
+
+El algoritmo genético que se implemento sigue los siguientes pasos:
+
+* **Generar Poblaciones:** Para representar una población se programó la clase **Poblacion** que permite realizar operaciones como crear, ordenar, obtener los mejores, obtener **él** mejor gladiador. El objeto almacena un _array_ de Gladiadores, pues la población posee un tamaño fijo.
+Como primer paso del algoritmo, se instancian dos Poblaciones P1 y P2.
+```C++
+   Poblacion *P1 = new Poblacion(tamaño_pob);
+   Poblacion *P2 = new Poblacion(tamaño_pob);
+``` 
+
+* **Cruce:** Para realizar el cruce se desarrolló la función ``gen_Engine::Crossover(Poblacion *P, Lista<Gladiador*> next_Gen)`` , esta primero toma los mejores cuatro Gladiadores para cruzarlos entre sí, de manera que se crucen todos sin repetición.<br>
+```C++ 
+   Gladiador* operator+(const Gladiador &P);
+```
+Para realizar la _manipulación de los genes_ se sobrecargó el operador + del objeto Gladiador. Este retornará un nuevo Gladiador con la mezcla de la información de ambos Padres
+<p align="center">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-5jRp_yTnfOBbgf7MHMlqASBEyFPcKlm62OTOoPLq8lQaPHHxeg" width="300"/>
+</p>
+
+* **Mutación:**
+<p align="center">
+<img src="https://www.codingame.com/servlet/fileservlet?id=13465947842160" height="100" width="150"/>
+</p>
+
+* **Inserción:** 
+
+### ¿Cuándo se detiene el Algoritmo?
+El algoritmo genético implementado se detendrá cuando un Gladiador logre salir de la Zona de Intimidación
