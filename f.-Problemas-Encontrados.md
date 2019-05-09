@@ -3,3 +3,7 @@
 </p>
 
 ***
+
+### Bugs encontrados
+* El frame se desplaza cuando se dibuja fuera de este y entonces el tablero se desalinea con respecto a los gladiadores.
+* Hay un error en la comunicación **Socket** . 
