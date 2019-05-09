@@ -25,6 +25,9 @@
 | 16 | Yo como desarrollador quiero que después de tres iteraciones, los obstáculos se muevan con cada movimiento del gladiador para que sea más desafiante para el gladiador|
 | 17 | Yo como usuario quiero que de cada generación se seleccione al gladiador con mejores características para que sea el representante de su grupo|
 
+Click para ver la asignación de tareas por [historias de usuario](https://docs.google.com/spreadsheets/d/1ic4e1vAb_ppqpmtETfKxRC9w7qk9sitRe7UI-GJAv_E/edit?usp=sharing)  
+***
+
 ## Mapa de Historias de Usuario
 En este diagrama de historias de usuario se puede observar el **plan de iteraciones** del proyecto, a su vez se puede ver asignada la **distribución de historias de usuario por criticidad** , de manera que el proyecto se fuera desarrollando de manera incremental realizando lanzamientos de un producto funcional. En este mismo diagrama se aprecia la **asignación de tareas entre los integrantes del equipo**, mediante post-it del color correspondiente, así como un número que indica el peso que tendría el desarrollador en dicha iteración. 
 
