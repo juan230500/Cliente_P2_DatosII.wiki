@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://www.gladiator.co.uk/images/gla-logo-footer.svg" width="500"/>
+<img src="https://www-cdn-2.winshuttle.com/wp-content/uploads/2017/01/data-validation-circle.png" width="100"/>
 </p>
 
 ***
